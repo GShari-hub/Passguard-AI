@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A private, browser-only password security analyzer and secure password generator.">
+  <title>PASSGUARD AI – Intelligent Password Security Analyzer &amp; Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="assets/chart.umd.min.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Passguard AI home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>PASSGUARD<span class="brand-accent"> AI</span></span>
+    </a>
+    <div class="privacy-pill"><span class="status-dot" aria-hidden="true"></span> PRIVATE BY DESIGN</div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span aria-hidden="true">✳</span> PERSONAL SECURITY WORKSPACE</div>
+      <h1 id="page-title"><span class="hero-title-accent">PASSGUARD AI</span> – Intelligent Password Security Analyzer &amp; Generator</h1>
+      <p>Understand the patterns that matter. Your password is analyzed only in this browser — never uploaded or saved.</p>
+    </section>
+
+    <section class="analyzer-layout" aria-label="Password analyzer dashboard">
+      <article class="panel input-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">01 / ANALYZE</div>
+            <h2>Check a password</h2>
+          </div>
+          <span class="local-tag"><span aria-hidden="true">⌁</span> LOCAL ANALYSIS</span>
+        </div>
+        <label class="field-label" for="password-input">Password to check</label>
+        <div class="password-field">
+          <input id="password-input" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" aria-describedby="privacy-note input-error" placeholder="Type a password to analyze" maxlength="256">
+          <button id="toggle-visibility" class="icon-button" type="button" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <p id="privacy-note" class="field-note"><span aria-hidden="true">▣</span> Stays on this device. Nothing is stored or sent.</p>
+        <p id="input-error" class="form-error" role="alert" hidden></p>
+
+        <div class="strength-row">
+          <div>
+            <span class="field-label">Strength assessment</span>
+            <p id="strength-label" class="strength-label">Waiting for input</p>
+          </div>
+          <div class="score-readout"><strong id="score-value">—</strong><span>/ 100</span></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Password strength score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="score-progress">
+          <span id="score-fill"></span>
+        </div>
+        <p id="score-summary" class="muted-copy">Enter a password to see a private, on-device assessment.</p>
+      </article>
+
+      <article class="panel gauge-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">SECURITY SCORE</div>
+            <h2>Strength gauge</h2>
+          </div>
+          <span class="live-indicator"><span class="status-dot" aria-hidden="true"></span> LIVE</span>
+        </div>
+        <div class="gauge-wrap">
+          <canvas id="strength-chart" role="img" aria-label="Strength score gauge; enter a password to update"></canvas>
+          <div class="gauge-caption"><strong id="gauge-score">—</strong><span>out of 100</span></div>
+        </div>
+        <p class="chart-caption">A practical estimate based on length, character variety, and detected patterns—not a guarantee.</p>
+      </article>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Password security details">
+      <article class="panel dna-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">02 / COMPOSITION</div>
+            <h2>Password DNA</h2>
+          </div>
+          <span class="subtle-tag">CHARACTER MIX</span>
+        </div>
+        <p class="panel-intro">See which building blocks are present and where predictable patterns appear.</p>
+        <div class="dna-chart-wrap">
+          <canvas id="dna-chart" role="img" aria-label="Password character composition chart"></canvas>
+        </div>
+        <ul class="dna-legend" id="dna-legend" aria-label="Character composition"></ul>
+      </article>
+
+      <article class="panel entropy-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">03 / UNPREDICTABILITY</div>
+            <h2>Entropy estimate</h2>
+          </div>
+          <span class="info-mark" title="Estimated from character-set size and password length" aria-label="Estimate based on character-set size and length">i</span>
+        </div>
+        <div class="entropy-value"><strong id="entropy-value">—</strong><span>bits estimated</span></div>
+        <div class="entropy-meter" role="meter" aria-label="Estimated entropy" aria-valuemin="0" aria-valuemax="128" aria-valuenow="0" id="entropy-meter">
+          <span id="entropy-fill"></span>
+        </div>
+        <div class="meter-labels"><span>More predictable</span><span>Less predictable</span></div>
+        <p id="entropy-explanation" class="muted-copy">Type a password to estimate the theoretical search space from its character set.</p>
+        <div class="entropy-callout"><span aria-hidden="true">⌁</span><p>This is a rough model assuming random character selection. Human-chosen passwords are often much easier to guess.</p></div>
+        <p id="crack-estimate" class="crack-note">Illustrative crack-time estimate: unavailable until a password is entered.</p>
+      </article>
+
+      <article class="panel vulnerability-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">04 / RISK SIGNALS</div>
+            <h2>Vulnerability analysis</h2>
+          </div>
+          <span id="risk-count" class="subtle-tag">AWAITING INPUT</span>
+        </div>
+        <p class="panel-intro">Offline checks for common passwords, words, repeats, sequences, and keyboard runs.</p>
+        <ul id="vulnerability-list" class="signal-list">
+          <li class="empty-state">Enter a password to check for common weaknesses.</li>
+        </ul>
+      </article>
+
+      <article class="panel report-panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">05 / YOUR NEXT STEPS</div>
+            <h2>Password health report</h2>
+          </div>
+          <span class="subtle-tag">PERSONALIZED</span>
+        </div>
+        <div class="report-summary">
+          <span class="report-icon" aria-hidden="true">✓</span>
+          <div><strong id="report-heading">Ready when you are</strong><p id="report-detail">Your private security summary will appear here.</p></div>
+        </div>
+        <h3 class="subheading">Security recommendations</h3>
+        <ul id="recommendation-list" class="recommendation-list">
+          <li>Use a unique password for every account.</li>
+          <li>Consider a reputable password manager and multi-factor authentication.</li>
+        </ul>
+        <div class="checklist" aria-label="Security checklist">
+          <div><span class="check-icon" aria-hidden="true">✓</span> Never sent to a server</div>
+          <div><span class="check-icon" aria-hidden="true">✓</span> No password storage</div>
+          <div><span class="check-icon" aria-hidden="true">✓</span> Checks run in your browser</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel generator-panel" aria-labelledby="generator-title">
+      <div class="generator-intro">
+        <div class="section-kicker">06 / CREATE A BETTER ONE</div>
+        <h2 id="generator-title">Secure password generator</h2>
+        <p>Generate a random password on this device with your chosen character types.</p>
+        <div class="generator-privacy"><span class="status-dot" aria-hidden="true"></span> Uses your browser's cryptographic random-number generator.</div>
+      </div>
+      <div class="generator-controls">
+        <div class="length-row">
+          <label for="length-range">Password length <strong id="length-value">20</strong></label>
+          <input id="length-range" type="range" min="12" max="64" value="20">
+          <div class="range-ends"><span>12</span><span>64</span></div>
+        </div>
+        <fieldset class="character-options">
+          <legend>Include character types</legend>
+          <label><input type="checkbox" id="include-upper" checked> Uppercase</label>
+          <label><input type="checkbox" id="include-lower" checked> Lowercase</label>
+          <label><input type="checkbox" id="include-numbers" checked> Numbers</label>
+          <label><input type="checkbox" id="include-symbols" checked> Symbols</label>
+        </fieldset>
+        <p id="generator-error" class="form-error" role="alert" hidden></p>
+        <button id="generate-button" class="primary-button" type="button"><span aria-hidden="true">✳</span> Generate password</button>
+        <div class="generated-row">
+          <label class="visually-hidden" for="generated-password">Generated password</label>
+          <input id="generated-password" type="text" readonly autocomplete="off" placeholder="Your generated password appears here" aria-describedby="generator-error">
+          <button id="copy-button" class="secondary-button" type="button" disabled><span aria-hidden="true">▢</span> Copy</button>
+        </div>
+        <p id="copy-status" class="field-note" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>PASSGUARD AI <span class="footer-separator">/</span> PRIVATE BY DESIGN</span>
+      <span>Use a unique password for every account. No score can guarantee security.</span>
+      <span class="footer-author">Created by <strong>Hariharan</strong></span>
+    </footer>
+  </main>
+</body>
+</html>
